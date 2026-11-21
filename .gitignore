@@ -1,0 +1,10 @@
+# compiler leftovers (large, and contain local file paths)
+*.map
+*.elf
+
+# Python
+__pycache__/
+*.pyc
+
+# captures saved from the display
+*.csv
