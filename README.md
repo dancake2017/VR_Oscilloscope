@@ -45,19 +45,9 @@ Everything connects through the Speeduino's IDC40 connector; the ECU hardware
 is not modified. The sensor wires stay connected to the conditioner exactly as
 before and are *tapped* through 4.7k resistors into the TPS and O2 inputs.
 
-```
-                       IDC 13 or 28 (5V)                         IDC 13 or 28 (5V)
-                             │                                         │
-                         R2 220Ω                                   R5 220Ω
-                             │                                         │
-VR sensor + ──●── R1 4.7k ───●──── IDC 22   VR sensor − ──●── R4 4.7k ───●──── IDC 21
-              │              │     (TPS)                  │              │     (O2)
-              │          R3 220Ω                          │          R6 220Ω
-              │              │                            │              │
-              │             GND (IDC 9/10/12/23)          │             GND
-              │                                           │
-              └──────────────── IDC 25 (VR1+, unchanged)  └──────────────── IDC 27 (VR1−, unchanged)
-```
+![VR scope input circuit](docs/input_circuit.svg)
+
+![IDC40 pins used by the scope](docs/idc40_pinout.svg)
 
 | Part | Value | Quantity | Notes |
 |---|---|---|---|
@@ -72,6 +62,41 @@ TPS and O2 are used rather than CLT/IAT because they have no pull-up on the
 Speeduino board, which allows a low-impedance bias network and keeps the delay
 from the board's input filter (0.1 µF, 470 Ω, 0.22 µF) as small as possible.
 CLT/IAT carry a fixed 2.49k pull-up and roughly double that delay.
+
+### Speeduino v0.4 physical layout
+
+All of the v0.4 board's I/O except the 12 V feed comes out on one 40-pin IDC
+connector; the pinout is the same on every v0.4 revision. An annotated photo
+of the board is on the
+[Speeduino wiki](https://wiki.speeduino.com/en/boards/V04#physical-layout).
+Pins marked **●** are used by the scope.
+
+| Pin | Function | | Pin | Function |
+|---|---|---|---|---|
+| 1 | Injector 1 (1/2) | | 21 ● | O2 sensor — **scope VR−** |
+| 2 | Injector 2 (1/2) | | 22 ● | TPS input — **scope VR+** |
+| 3 | Injector 3 (1/2) | | 23 ● | Ground |
+| 4 | Injector 3 (2/2) | | 24 | Cam input / VR2+ |
+| 5 | Injector 4 (1/2) | | 25 ● | Crank input / VR1+ — **tapped** |
+| 6 | Injector 4 (2/2) | | 26 | VR2− (not used for Hall sensors) |
+| 7 | Ignition 1 | | 27 ● | VR1− (not used for Hall sensors) — **tapped** |
+| 8 | Ignition 4 | | 28 ● | 5V |
+| 9 ● | Ground | | 29 | Idle stepper 2B |
+| 10 ● | Ground | | 30 | Idle stepper 2A |
+| 11 | MAP sensor (0–5 V) | | 31 | Idle stepper 1A |
+| 12 ● | Ground | | 32 | Idle stepper 1B |
+| 13 ● | 5V | | 33 | Ignition 3 |
+| 14 | Proto area 1 (0.4.4b+: flex sensor) | | 34 | Ignition 2 |
+| 15 | Proto area 2 (0.4.4b+: fan) | | 35 | Boost |
+| 16 | Proto area 3 (0.4.4b+: fuel pump) | | 36 | Idle 2 (3-wire idle valves) |
+| 17 | Proto area 4 (0.4.4b+: tachometer) | | 37 | PWM idle |
+| 18 | Proto area 5 (0.4.4b+: clutch) | | 38 | VVT |
+| 19 | Coolant (CLT) | | 39 | Injector 2 (2/2) |
+| 20 | Inlet air temp (IAT) | | 40 | Injector 1 (2/2) |
+
+Injectors have two pins each (1/2 and 2/2) to spread the current; see the
+wiki for semi-sequential and batch wiring. Pinout source:
+[Speeduino wiki, V0.4 board](https://wiki.speeduino.com/en/boards/V04).
 
 ### Is it safe for the analog inputs?
 

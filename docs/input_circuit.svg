@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="560" viewBox="0 0 940 560" font-family="Segoe UI, Helvetica, Arial, sans-serif" role="img">
+  <title>VR scope input circuit</title>
+  <desc>Two identical networks on the Speeduino IDC40 connector. Each VR sensor wire stays connected to its conditioner pin (IDC 25 and 27) and is tapped through a 4.7k resistor into an analog input (IDC 22 TPS and IDC 21 O2). Each analog input is biased to 2.5 V by 220 ohms to 5 V and 220 ohms to ground.</desc>
+  <style>
+    .w { stroke: #444441; stroke-width: 1.6; fill: none; }
+    .r { fill: #ffffff; stroke: #444441; stroke-width: 1.6; }
+    .dot { fill: #444441; }
+    .t { font-size: 14px; font-weight: 600; text-anchor: middle; dominant-baseline: central; }
+    .s { font-size: 12px; text-anchor: middle; dominant-baseline: central; }
+    .lab { font-size: 13px; font-weight: 600; fill: #2C2C2A; }
+    .val { font-size: 12px; fill: #444441; }
+    .vr rect { fill: #FAECE7; stroke: #993C1D; }
+    .vr .t { fill: #712B13; } .vr .s { fill: #993C1D; }
+    .ain rect { fill: #E1F5EE; stroke: #0F6E56; }
+    .ain .t { fill: #085041; } .ain .s { fill: #0F6E56; }
+    .pwr rect { fill: #F1EFE8; stroke: #5F5E5A; }
+    .pwr .t { fill: #2C2C2A; } .pwr .s { fill: #5F5E5A; }
+    .head { font-size: 15px; font-weight: 600; fill: #2C2C2A; }
+    .note { font-size: 12.5px; fill: #444441; }
+  </style>
+  <rect width="940" height="560" fill="#ffffff"/>
+
+  <!-- channel 1: VR+ -->
+  <g transform="translate(0,0)">
+    <text class="head" x="30" y="28">Channel 1: VR+ to TPS input</text>
+    <g class="vr"><rect x="30" y="52" width="140" height="56" rx="5"/><text class="t" x="100" y="71">VR sensor +</text><text class="s" x="100" y="91">existing wire</text></g>
+    <g class="vr"><rect x="310" y="52" width="140" height="56" rx="5"/><text class="t" x="380" y="71">IDC 25</text><text class="s" x="380" y="91">VR1+ to conditioner</text></g>
+    <path class="w" d="M170 80 H310"/>
+    <circle class="dot" cx="210" cy="80" r="4"/>
+    <path class="w" d="M210 80 V132"/>
+    <rect class="r" x="199" y="132" width="22" height="64"/>
+    <text class="lab" x="232" y="158">R1</text><text class="val" x="232" y="176">4.7k</text>
+    <path class="w" d="M210 196 V252"/>
+    <circle class="dot" cx="210" cy="252" r="4"/>
+    <path class="w" d="M210 252 H310"/>
+    <g class="ain"><rect x="310" y="224" width="140" height="56" rx="5"/><text class="t" x="380" y="243">IDC 22</text><text class="s" x="380" y="263">TPS input (Mega A2)</text></g>
+    <path class="w" d="M210 252 H80 V302"/>
+    <rect class="r" x="69" y="302" width="22" height="64"/>
+    <text class="lab" x="102" y="328">R2</text><text class="val" x="102" y="346">220 Ω</text>
+    <path class="w" d="M80 366 V410"/>
+    <g class="pwr"><rect x="20" y="410" width="120" height="56" rx="5"/><text class="t" x="80" y="429">5V</text><text class="s" x="80" y="449">IDC 13 or 28</text></g>
+    <path class="w" d="M210 252 V302"/>
+    <rect class="r" x="199" y="302" width="22" height="64"/>
+    <text class="lab" x="232" y="328">R3</text><text class="val" x="232" y="346">220 Ω</text>
+    <path class="w" d="M210 366 V410"/>
+    <g class="pwr"><rect x="150" y="410" width="120" height="56" rx="5"/><text class="t" x="210" y="429">Ground</text><text class="s" x="210" y="449">IDC 9, 10, 12, 23</text></g>
+  </g>
+
+  <!-- channel 2: VR- -->
+  <g transform="translate(460,0)">
+    <text class="head" x="30" y="28">Channel 2: VR− to O2 input</text>
+    <g class="vr"><rect x="30" y="52" width="140" height="56" rx="5"/><text class="t" x="100" y="71">VR sensor −</text><text class="s" x="100" y="91">existing wire</text></g>
+    <g class="vr"><rect x="310" y="52" width="140" height="56" rx="5"/><text class="t" x="380" y="71">IDC 27</text><text class="s" x="380" y="91">VR1− to conditioner</text></g>
+    <path class="w" d="M170 80 H310"/>
+    <circle class="dot" cx="210" cy="80" r="4"/>
+    <path class="w" d="M210 80 V132"/>
+    <rect class="r" x="199" y="132" width="22" height="64"/>
+    <text class="lab" x="232" y="158">R4</text><text class="val" x="232" y="176">4.7k</text>
+    <path class="w" d="M210 196 V252"/>
+    <circle class="dot" cx="210" cy="252" r="4"/>
+    <path class="w" d="M210 252 H310"/>
+    <g class="ain"><rect x="310" y="224" width="140" height="56" rx="5"/><text class="t" x="380" y="243">IDC 21</text><text class="s" x="380" y="263">O2 input (Mega A8)</text></g>
+    <path class="w" d="M210 252 H80 V302"/>
+    <rect class="r" x="69" y="302" width="22" height="64"/>
+    <text class="lab" x="102" y="328">R5</text><text class="val" x="102" y="346">220 Ω</text>
+    <path class="w" d="M80 366 V410"/>
+    <g class="pwr"><rect x="20" y="410" width="120" height="56" rx="5"/><text class="t" x="80" y="429">5V</text><text class="s" x="80" y="449">IDC 13 or 28</text></g>
+    <path class="w" d="M210 252 V302"/>
+    <rect class="r" x="199" y="302" width="22" height="64"/>
+    <text class="lab" x="232" y="328">R6</text><text class="val" x="232" y="346">220 Ω</text>
+    <path class="w" d="M210 366 V410"/>
+    <g class="pwr"><rect x="150" y="410" width="120" height="56" rx="5"/><text class="t" x="210" y="429">Ground</text><text class="s" x="210" y="449">IDC 9, 10, 12, 23</text></g>
+  </g>
+
+  <text class="note" x="30" y="502">The sensor wires stay connected to IDC 25 and 27 as before; the scope only taps them through R1 and R4.</text>
+  <text class="note" x="30" y="524">Use 1% metal-film resistors, build the network at the IDC connector, and unplug anything else on IDC 21 and 22.</text>
+</svg>
